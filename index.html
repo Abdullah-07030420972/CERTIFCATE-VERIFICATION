@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oasis Computer Institute</title>
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+    body { background:#f5f7f6; color:#333; }
+
+    header {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:15px 40px; background:white; box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .logo { display:flex; align-items:center; gap:10px; }
+    .logo img { width:50px; height:50px; border-radius:50%; }
+    .logo h2 { color:#1a7f37; font-size:18px; }
+
+    nav a { margin:0 10px; text-decoration:none; color:#333; font-weight:bold; }
+
+    .hero {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:60px 40px;
+      background:linear-gradient(to right,#e6f4ea,#ffffff);
+    }
+
+    .hero-text { max-width:50%; }
+    .hero-text h1 { font-size:40px; margin-bottom:15px; }
+    .hero-text span { color:#1a7f37; }
+    .hero img { width:250px; }
+
+    .verify-box {
+      margin:40px auto; width:80%; background:white;
+      padding:30px; border-radius:10px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      text-align:center;
+    }
+
+    input {
+      width:60%; padding:12px; margin:15px 0;
+      border-radius:5px; border:1px solid #ccc;
+    }
+
+    button {
+      padding:12px 25px; border:none;
+      background:#1a7f37; color:white;
+      border-radius:5px; cursor:pointer;
+    }
+
+    button:hover { background:#146c2e; }
+
+    .result { margin-top:15px; font-weight:bold; }
+
+    footer {
+      background:#1a7f37; color:white;
+      padding:30px; text-align:center; margin-top:40px;
+    }
+
+    .contact {
+      margin-top:10px;
+      font-size:14px;
+      line-height:1.6;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="./img/Untitled.jpg" alt="Logo">
+    <h2>OASIS COMPUTER INSTITUTE</h2>
+  </div>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Verify Certificate</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>CERTIFICATE <span>VERIFICATION PORTAL</span></h1>
+    <p>Verify the authenticity of certificates issued by Oasis Computer Institute.</p>
+  </div>
+
+  <img src="./img/Untitled.jpg" alt="Logo">
+</section>
+
+<div class="verify-box">
+  <h2>Verify Certificate</h2>
+  <input type="text" id="lessonNumber" placeholder="Enter Lesson Number">
+  <br>
+  <button onclick="verifyCertificate()">Verify Now</button>
+  <div id="result" class="result"></div>
+</div>
+
+<footer>
+  <p>© 2026 Oasis Computer Institute - All Rights Reserved</p>
+
+  <div class="contact">
+    📍 Shop A3, Phase 1, Mammy Market Navy Town, Ojo, Lagos<br>
+    📧 oasisbusinesscentre@gmail.com<br>
+    📞 07030219989
+  </div>
+</footer>
+
+<script>
+  async function verifyCertificate() {
+    const input = document.getElementById("lessonNumber").value.trim();
+    const result = document.getElementById("result");
+
+    if (!input) {
+      result.innerHTML = "⚠️ Please enter a Lesson Number";
+      result.style.color = "orange";
+      return;
+    }
+
+    try {
+      const response = await fetch("https://sheetdb.io/api/v1/bk3kwip14zj1b");
+      const data = await response.json();
+
+      const student = data.find(
+        s => s.lessonNumber.toUpperCase() === input.toUpperCase()
+      );
+
+      if (student) {
+        result.innerHTML = `
+          ✅ Valid Certificate <br>
+          <strong>Name:</strong> ${student.name} <br>
+          <strong>Course:</strong> ${student.course}
+        `;
+        result.style.color = "green";
+      } else {
+        result.innerHTML = "❌ Invalid Certificate";
+        result.style.color = "red";
+      }
+
+    } catch (error) {
+      result.innerHTML = "⚠️ Error connecting to database";
+      result.style.color = "orange";
+    }
+  }
+</script>
+
+</body>
+</html>
